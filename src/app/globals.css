@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /*
+   * Palette
+   *   Paper     #F5F6F8 / #14161B   page background
+   *   Surface   #FFFFFF / #1B1E25   cards, inputs
+   *   Graphite  #1A1D24 / #E6E8EE   text
+   *   Slate     #5A6070 / #9BA2B2   secondary text (>= 5.8:1 on paper)
+   *   Line      #DDE1E8 / #2B2F39   hairlines
+   *   Indigo    #4338CA / #8E8CF8   accent, links, focus (>= 6.2:1 on paper)
+   */
+  :root {
+    --background: 220 18% 97%;
+    --foreground: 222 16% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 16% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 16% 12%;
+    --primary: 244 58% 51%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 16% 92%;
+    --secondary-foreground: 222 16% 12%;
+    --muted: 220 16% 93%;
+    --muted-foreground: 224 11% 40%;
+    --accent: 243 75% 95%;
+    --accent-foreground: 244 58% 40%;
+    --destructive: 0 72% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 218 19% 89%;
+    --input: 222 10% 56%;
+    --ring: 244 58% 51%;
+    --grid-dot: 220 14% 84%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 223 15% 9%;
+    --foreground: 225 19% 92%;
+    --card: 222 16% 13%;
+    --card-foreground: 225 19% 92%;
+    --popover: 222 16% 13%;
+    --popover-foreground: 225 19% 92%;
+    --primary: 241 89% 76%;
+    --primary-foreground: 223 15% 9%;
+    --secondary: 223 14% 17%;
+    --secondary-foreground: 225 19% 92%;
+    --muted: 223 14% 15%;
+    --muted-foreground: 222 13% 65%;
+    --accent: 242 32% 21%;
+    --accent-foreground: 241 89% 84%;
+    --destructive: 0 80% 68%;
+    --destructive-foreground: 223 15% 9%;
+    --border: 223 14% 20%;
+    --input: 223 11% 44%;
+    --ring: 241 89% 76%;
+    --grid-dot: 223 12% 22%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-feature-settings: "kern", "liga", "calt";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: hsl(var(--primary) / 0.22);
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  /* Anchored sections should clear the sticky header. */
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+}
+
+@layer components {
+  /* Fluid page column: full width with a gutter, capped at 76rem. */
+  .container {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* The canvas behind diagrams: a quiet dot grid, like an architecture board. */
+  .diagram-canvas {
+    background-image: radial-gradient(hsl(var(--grid-dot)) 1px, transparent 1px);
+    background-size: 18px 18px;
+    background-position: -9px -9px;
+  }
+
+  .link-underline {
+    @apply underline decoration-primary/40 decoration-1 underline-offset-4 transition-colors hover:decoration-primary;
+  }
+
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground;
+  }
+}
