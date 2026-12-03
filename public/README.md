@@ -10,7 +10,8 @@ Put `cv.pdf` and `profile.jpg` here.
 The button and the photo stay hidden until the files exist, so nothing breaks before you add
 them. Their paths are set in `src/content/profile.ts` (`resumeUrl` and `photo`).
 
-Everything in this folder is public: `public/cv.pdf` is served at `https://your-site/cv.pdf`.
+Everything in this folder is public: `public/cv.pdf` is served at
+https://portfolio-eight-gamma-j6glr40e5s.vercel.app/cv.pdf.
 Don't put anything private here.
 
 Favicons, the Open Graph image, `robots.txt` and `sitemap.xml` are generated from `src/app/`,

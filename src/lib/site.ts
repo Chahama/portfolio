@@ -1,14 +1,13 @@
 import { profile } from "@/content/profile";
 
+/**
+ * NEXT_PUBLIC_SITE_URL wins (e.g. a custom domain); otherwise the production URL from
+ * profile.ts. Local and preview builds therefore also point canonical URLs at production,
+ * which keeps search engines from indexing duplicates.
+ */
 function resolveSiteUrl() {
-  const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (explicit) return explicit.replace(/\/+$/, "");
-
-  // Provided automatically by Vercel at build and run time.
-  const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;
-  if (vercelUrl) return `https://${vercelUrl}`;
-
-  return "http://localhost:3000";
+  const url = process.env.NEXT_PUBLIC_SITE_URL?.trim() || profile.siteUrl;
+  return url.replace(/\/+$/, "");
 }
 
 export const siteConfig = {

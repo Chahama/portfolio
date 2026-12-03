@@ -64,8 +64,8 @@ export default function HomePage() {
           id="intro-heading"
           className="font-display text-[clamp(2.75rem,10.5vw,8.5rem)] font-bold leading-[0.88] tracking-[-0.025em] [font-stretch:86%] md:text-[clamp(3rem,8.6vw,8.5rem)]"
         >
-          <span className="block">{profile.familyName}</span>
           <span className="block">{profile.givenName}</span>
+          <span className="block">{profile.familyName}</span>
         </h1>
 
         {/* Side by side only from xl: the three actions need ~500px on one row. */}
@@ -132,7 +132,7 @@ export default function HomePage() {
           <SectionHeading
             id="work-heading"
             title="Recent work"
-            description="An internship in production machine learning, and two projects in distributed systems and recommendation."
+            description="An internship in production machine learning, and three projects in microservices, deployment automation and recommendation."
             action={
               <Link href="/projects" className="link-underline shrink-0 font-medium">
                 All projects

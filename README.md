@@ -1,10 +1,12 @@
-# Chahem Mouhamed Amine: portfolio
+# Mohamed Amine Chahem: portfolio
 
-Personal portfolio of Chahem Mouhamed Amine, a Software Engineering & Artificial Intelligence
+Personal portfolio of Mohamed Amine Chahem, a Software Engineering & Artificial Intelligence
 student at TEK-UP University looking for an end-of-studies internship (PFE). It presents his
 profile, internships, projects and skills, and includes a working contact form. It's built with
 Next.js 14 (App Router), TypeScript, Tailwind CSS, shadcn/ui and Framer Motion, has light and
-dark themes, and is ready to deploy on Vercel.
+dark themes, and is deployed on Vercel.
+
+**Live:** https://portfolio-eight-gamma-j6glr40e5s.vercel.app
 
 ## Local setup
 
@@ -26,11 +28,11 @@ format check).
 
 Copy `.env.example` to `.env.local` for local development. In production, set them in Vercel.
 
-| Variable               | Required                 | What it is                                                                                                                                                                                                  |
-| ---------------------- | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `RESEND_API_KEY`       | For the form             | API key from [Resend](https://resend.com). Sign up (free plan), then go to **API Keys → Create API Key** at https://resend.com/api-keys. It starts with `re_`.                                              |
-| `CONTACT_TO_EMAIL`     | For the form             | Where messages are delivered. Until you verify a domain in Resend, this **must be the email you signed up to Resend with**.                                                                                 |
-| `NEXT_PUBLIC_SITE_URL` | Only for a custom domain | Public URL without a trailing slash, e.g. `https://amine-chahem.vercel.app`. Used for canonical URLs, the Open Graph image and the sitemap. When empty on Vercel, the production URL is used automatically. |
+| Variable               | Required                 | What it is                                                                                                                                                                                              |
+| ---------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `RESEND_API_KEY`       | For the form             | API key from [Resend](https://resend.com). Sign up (free plan), then go to **API Keys → Create API Key** at https://resend.com/api-keys. It starts with `re_`.                                          |
+| `CONTACT_TO_EMAIL`     | For the form             | Where messages are delivered. Until you verify a domain in Resend, this **must be the email you signed up to Resend with**.                                                                             |
+| `NEXT_PUBLIC_SITE_URL` | Only for a custom domain | Public URL without a trailing slash. Overrides `siteUrl` in `src/content/profile.ts` (currently the Vercel URL), which is used for canonical URLs, Open Graph metadata, `sitemap.xml` and `robots.txt`. |
 
 Without the Resend variables, the form tells visitors it isn't set up yet and shows your email
 address instead. The form is limited to 3 messages per visitor every 10 minutes and has a
@@ -77,20 +79,22 @@ in `src/app/globals.css`; fonts are set in `src/app/layout.tsx`.
 3. **Add environment variables.** In the import screen (or later in **Project → Settings →
    Environment Variables**), add `RESEND_API_KEY` and `CONTACT_TO_EMAIL`. Add
    `NEXT_PUBLIC_SITE_URL` only if you use a custom domain.
-4. **Deploy.** Click **Deploy** and wait for the build to finish (about a minute). Your site is
-   live at `https://<project-name>.vercel.app`.
+4. **Deploy.** Click **Deploy** and wait for the build to finish (about a minute). This site is
+   live at https://portfolio-eight-gamma-j6glr40e5s.vercel.app.
 5. **Later changes** deploy automatically: every push to `main` updates the site, and other
    branches get preview URLs. If you change an environment variable, redeploy from the
    Vercel dashboard (**Deployments → ⋯ → Redeploy**) for it to take effect.
 
 ## Post-deploy checklist
 
-- [ ] Open every page on your phone and on a computer, in light and dark mode.
-- [ ] Send yourself a test message from the Contact page and check it arrives (look in spam
-      the first time). Reply to it and check the reply goes to the sender's address.
-- [ ] Click the GitHub, LinkedIn and email links, and the "Download CV" button.
-- [ ] Paste your URL into https://www.opengraph.xyz to check the social preview image.
-- [ ] Submit `https://<your-site>/sitemap.xml` in
-      [Google Search Console](https://search.google.com/search-console) (add the site as a
-      URL-prefix property, verify it, then **Sitemaps → Add a new sitemap**).
-- [ ] Add the site URL to your LinkedIn profile and CV.
+- [ ] **Photo:** add `public/profile.jpg` (square, at least 640×640, under 1 MB), then commit
+      and push. It appears on the About page after the redeploy.
+- [ ] **Custom domain (optional):** Vercel → Project → **Settings → Domains → Add**, follow the
+      DNS instructions, then set `NEXT_PUBLIC_SITE_URL=https://your-domain` in **Settings →
+      Environment Variables** (or change `siteUrl` in `src/content/profile.ts`) and redeploy.
+- [ ] **Google Search Console:** add a **URL prefix** property for the site URL. Choose the
+      **HTML file** verification method, put the downloaded `google….html` file in `public/`,
+      push, wait for the redeploy, then click **Verify**. Then **Sitemaps → Add a new sitemap
+      →** `sitemap.xml`. Repeat for a custom domain if you add one.
+- [ ] **Share the link:** add the site URL to your CV (then replace `public/cv.pdf`) and to
+      LinkedIn (**Contact info → Website** and the **Featured** section).

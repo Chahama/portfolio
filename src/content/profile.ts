@@ -12,10 +12,10 @@ export type SocialLink = {
 };
 
 export const profile = {
-  /** Full name as written on the CV (family name first). */
-  fullName: "Chahem Mouhamed Amine",
+  /** Full name, given names first. */
+  fullName: "Mohamed Amine Chahem",
   familyName: "Chahem",
-  givenName: "Mouhamed Amine",
+  givenName: "Mohamed Amine",
 
   title: "Software Engineering Student",
   specialization: "Software Engineering & Artificial Intelligence",
@@ -24,6 +24,13 @@ export const profile = {
   studyYear: "3rd year, engineering cycle",
   // TODO: confirm the city you want to show.
   location: "Tunis, Tunisia",
+
+  /**
+   * Production URL, without a trailing slash. Used for canonical URLs, sitemap.xml, robots.txt
+   * and Open Graph metadata. The NEXT_PUBLIC_SITE_URL environment variable overrides it: set
+   * that in Vercel (or change this value) when you connect a custom domain.
+   */
+  siteUrl: "https://portfolio-eight-gamma-j6glr40e5s.vercel.app",
 
   /** One-line positioning used in the hero and in SEO descriptions. */
   tagline:

@@ -23,6 +23,42 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "supply-chain-platform",
+    title: "AI supply chain intelligence platform",
+    shortTitle: "Supply chain platform",
+    period: "September – December 2026",
+    summary:
+      "A platform that predicts shipment delays, forecasts stock needs and alerts the people on duty in real time. Team project of four, run in Scrum sprints.",
+    highlights: [
+      "Responsible for the backend, the API gateway and the databases: Spring Boot microservices behind Spring Cloud Gateway, each with its own PostgreSQL database.",
+      "Sign-in with Keycloak and four roles, checked by the gateway and again by every service.",
+      "Alerts travel between services through Kafka and reach the browser live, without reloading.",
+      "Three AI models (delay prediction, demand forecast, anomaly detection) served by FastAPI, retrained with Airflow and versioned in MLflow.",
+    ],
+    stack: [
+      "Spring Boot",
+      "Spring Cloud Gateway",
+      "Kafka",
+      "Keycloak",
+      "PostgreSQL",
+      "Angular",
+      "FastAPI",
+      "Docker",
+      "Kubernetes",
+    ],
+    domains: ["Machine Learning", "MLOps"],
+    flow: {
+      caption: "From a new shipment to an alert on screen",
+      stages: [
+        { label: "Shipment created", detail: "Spring Boot" },
+        { label: "Delay predicted", detail: "FastAPI model" },
+        { label: "Alert requested", detail: "Kafka" },
+        { label: "Alert on screen", detail: "Angular, live" },
+      ],
+    },
+    links: {},
+  },
+  {
     id: "cloud-deployment-platform",
     title: "Automated cloud deployment platform",
     shortTitle: "Cloud deployment platform",

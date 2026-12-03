@@ -37,8 +37,8 @@ export function Navbar() {
         >
           <PipelineMark className="size-6 shrink-0 text-primary" />
           <span className="whitespace-nowrap [font-stretch:88%]">
+            <span className="max-[359px]:hidden">{profile.givenName} </span>
             {profile.familyName}
-            <span className="max-[359px]:hidden"> {profile.givenName}</span>
           </span>
         </Link>
 

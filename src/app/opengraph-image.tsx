@@ -39,7 +39,7 @@ async function loadGoogleFont(family: string, weight: number, text: string) {
 }
 
 export default async function OpengraphImage() {
-  const headline = `${profile.familyName} ${profile.givenName}`;
+  const headline = `${profile.givenName} ${profile.familyName}`;
   const [bold, regular] = await Promise.all([
     loadGoogleFont("Bricolage Grotesque", 700, headline),
     loadGoogleFont(
@@ -79,8 +79,8 @@ export default async function OpengraphImage() {
             letterSpacing: "-0.04em",
           }}
         >
-          <span>{profile.familyName}</span>
           <span>{profile.givenName}</span>
+          <span>{profile.familyName}</span>
         </div>
         <div style={{ display: "flex", marginTop: 32, fontSize: 34, color: COLORS.muted }}>
           {`${profile.specialization} student at ${profile.school}`}
