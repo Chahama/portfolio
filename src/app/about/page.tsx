@@ -35,9 +35,9 @@ export default function AboutPage() {
             <p>{profile.summary}</p>
             <p className="text-muted-foreground">
               My path started with a bachelor&apos;s degree in information technology at the Higher
-              Institute of Technological Studies of Siliana. Along the way I trained in full-stack
-              web development at INNOVUP, then built a mobile application for a dental clinic during
-              my end-of-studies internship at Tagamuta Valley. At TEK-UP I moved toward artificial
+              Institute of Technological Studies. Along the way I trained in full-stack web
+              development at INNOVUP, then built a mobile application for a dental clinic during my
+              end-of-studies internship at Tagamuta Valley. At TEK-UP I moved toward artificial
               intelligence: in summer 2026 I designed an MLOps platform at TALYS that reads invoices
               automatically, with a human review step and model monitoring.
             </p>

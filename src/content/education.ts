@@ -18,10 +18,10 @@ export const education: Education[] = [
     current: true,
   },
   {
-    id: "iset-siliana",
+    id: "iset",
     degree: "Bachelor's degree in Information Technology",
     detail: "Information Systems Development (DSI)",
-    school: "Higher Institute of Technological Studies of Siliana",
+    school: "Higher Institute of Technological Studies",
     period: "2021 – 2024",
   },
   {
