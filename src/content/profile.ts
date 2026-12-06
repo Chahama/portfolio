@@ -76,7 +76,7 @@ export const profile = {
     },
     {
       label: "LinkedIn",
-      href: "https://www.linkedin.com/in/amine-chahem-1055732a5",
+      href: "https://www.linkedin.com/in/mohamed-amine-chahem",
       handle: "Amine Chahem",
       icon: "linkedin",
     },
